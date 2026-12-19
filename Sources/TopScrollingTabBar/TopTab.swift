@@ -7,6 +7,6 @@
 
 import Foundation
 
-protocol TopTab: RawRepresentable, Identifiable, CaseIterable, Hashable where AllCases == Array<Self> {
+public protocol TopTab: RawRepresentable, Identifiable, CaseIterable, Hashable where AllCases == Array<Self> {
     var title: String { get }
 }
