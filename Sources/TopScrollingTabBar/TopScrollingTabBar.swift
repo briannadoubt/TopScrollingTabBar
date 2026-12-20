@@ -7,12 +7,22 @@
 
 import SwiftUI
 
-struct TopScrollingTabBar<Tab: TopTab, Content: View>: View {
+public struct TopScrollingTabBar<Tab: TopTab, Content: View>: View {
     var alignment: HorizontalAlignment = .leading
     @Binding var selection: Tab
     @ViewBuilder var content: (_ tab: Tab) -> Content
 
-    var body: some View {
+    public init(
+        alignment: HorizontalAlignment = .leading,
+        selection: Binding<Tab>,
+        @ViewBuilder content: @escaping (_ tab: Tab) -> Content
+    ) {
+        self.alignment = alignment
+        self._selection = selection
+        self.content = content
+    }
+
+    public var body: some View {
         GeometryReader { geometry in
             VStack(alignment: alignment) {
                 TopScrollingTabBarPicker(selection: $selection)

@@ -1,14 +1,21 @@
-import XCTest
 import SwiftUI
-@testable import TopScrollingTabBar
+import TopScrollingTabBar
+import XCTest
 
 final class TopScrollingTabBarPickerTests: XCTestCase {
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct
-        // results.
-//        XCTAssertEqual(TopScrollingTabBar(selection: .constant(PreviewTab.archived), content: { tab in
-//            Text("Hello World")
-//        }).self, TopScrollingTabBar<PreviewTab, Text>.Type)
+    private enum ExampleTab: String, TopTab {
+        case saved
+        case archived
+
+        var id: String { rawValue }
+        var title: String { rawValue.capitalized }
+    }
+
+    @MainActor
+    func testPublicViewAcceptsConsumerDefinedTabs() {
+        let view = TopScrollingTabBar(selection: .constant(ExampleTab.saved)) { tab in
+            Text(tab.title)
+        }
+        _ = view.body
     }
 }
